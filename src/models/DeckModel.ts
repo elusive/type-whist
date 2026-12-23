@@ -36,7 +36,7 @@ export class DeckModel {
     }
 
     nextCard(): CardModel {
-        return this.cards.pop();
+        return this.cards.pop()!;
     }
 }
 
