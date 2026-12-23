@@ -14,7 +14,7 @@ describe("DeckModel", () => {
             let deck = new DeckModel();
 
             // assert
-            expect(deck.cards).to.include(card);
+            expect(deck.cards).to.deep.include(card);
         });
     });
 });

@@ -7,7 +7,7 @@ export class PlayerModel {
     readonly id: uuidv4;
     readonly isComputer: boolean;
     @observable public name: string;
-    @observable public hand: HandModel;
+    @observable public hand!: HandModel;
     @observable public position: PlayerPositionEnum;
 
     constructor(
