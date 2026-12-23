@@ -94,3 +94,42 @@
     -webkit-transform: rotate(-180deg);
     -moz-transform: rotate(-180deg);
 }
+
+/* face-down card back */
+.cardBack {
+    box-sizing: border-box;
+    width: 50px;
+    height: 80px;
+    display: inline-block;
+    border-radius: 6px;
+    margin-left: -1px;
+    border: gray solid 2px;
+    background: repeating-linear-gradient(
+        45deg,
+        #1e3a8a,
+        #1e3a8a 6px,
+        #3b82f6 6px,
+        #3b82f6 12px
+    );
+    box-shadow: 0 3px 6px 0 rgba(0, 0, 0, 0.2),
+        0 3px 6px 0 rgba(0, 0, 0, 0.19);
+}
+
+.cardBack.large {
+    width: 95px;
+    height: 150px;
+}
+
+/* illegal-to-play card in the human's hand */
+.dimmed {
+    opacity: 0.35;
+    filter: grayscale(0.8);
+}
+
+.clickable {
+    cursor: pointer;
+}
+
+.clickable:hover {
+    outline: 2px solid #ffd54a;
+}

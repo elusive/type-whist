@@ -1,102 +1,94 @@
 import * as React from "react";
 import * as styles from "./style.css";
-import { SuitEnum } from "../../constants";
 import classNames from "classnames";
-import { observer } from "mobx-react";
-import { CardModel } from "../../models";
+import { Card as EngineCard, Suit } from "../../engine/cards";
 
 export interface CardProps {
-    model: CardModel;
-    isLarge: boolean;
+    card: EngineCard;
+    isLarge?: boolean;
+    faceDown?: boolean;
+    dimmed?: boolean;
+    onClick?: () => void;
 }
 
-@observer
-export class Card extends React.Component<CardProps, {}> {
-    constructor(props: CardProps) {
-        super(props);
-    }
+const SUIT_CHARACTER: Record<Suit, string> = {
+    Clubs: "♣",
+    Diamonds: "♦",
+    Hearts: "♥",
+    Spades: "♠",
+};
 
-    render() {
-        return (
-            <div className={this.props.isLarge ? styles.card : styles.card2}>
+function suitStyleClass(suit: Suit): string {
+    switch (suit) {
+        case "Clubs":
+            return styles.clubs;
+        case "Diamonds":
+            return styles.diamonds;
+        case "Hearts":
+            return styles.hearts;
+        case "Spades":
+            return styles.spades;
+    }
+}
+
+export class Card extends React.Component<CardProps, {}> {
+    public render() {
+        const { card, isLarge, faceDown, dimmed, onClick } = this.props;
+
+        if (faceDown) {
+            return (
                 <div
-                    className={classNames({
-                        [styles.top]: true,
-                        [getSuitStyle(this.props.model.suit)]: true,
+                    className={classNames(styles.cardBack, {
+                        [styles.large]: isLarge,
                     })}
+                />
+            );
+        }
+
+        return (
+            <div
+                className={classNames(
+                    isLarge ? styles.card : styles.card2,
+                    { [styles.dimmed]: dimmed },
+                    { [styles.clickable]: onClick !== undefined }
+                )}
+                onClick={onClick}
+            >
+                <div
+                    className={classNames(styles.top, suitStyleClass(card.suit))}
                 >
-                    <span className={styles.valueTop}>
-                        {this.props.model.value}
-                    </span>{" "}
+                    <span className={styles.valueTop}>{card.rank}</span>
                     <br />
                     <span className={styles.suitTop}>
-                        {this.props.isLarge
-                            ? ""
-                            : getSuitCharacter(this.props.model.suit)}
+                        {SUIT_CHARACTER[card.suit]}
                     </span>
                 </div>
                 <div
-                    className={classNames({
-                        [styles.suit]: true,
-                        [getSuitStyle(this.props.model.suit)]: true,
-                    })}
+                    className={classNames(styles.suit, suitStyleClass(card.suit))}
                 ></div>
                 <div
-                    className={classNames({
-                        [styles.bottom]: true,
-                        [getSuitStyle(this.props.model.suit)]: true,
-                    })}
+                    className={classNames(
+                        styles.bottom,
+                        suitStyleClass(card.suit)
+                    )}
                 >
                     <span
-                        className={classNames({
-                            [styles.upsideDown]: true,
-                            [styles.suitBottom]: true,
-                        })}
+                        className={classNames(styles.upsideDown, styles.suitBottom)}
                     >
-                        {getSuitCharacter(this.props.model.suit)}
+                        {SUIT_CHARACTER[card.suit]}
                     </span>
                     <br />
                     <span
-                        className={classNames({
-                            [styles.upsideDown]: true,
-                            [styles.valueBottom]: true,
-                        })}
+                        className={classNames(
+                            styles.upsideDown,
+                            styles.valueBottom
+                        )}
                     >
-                        {this.props.model.value}
+                        {card.rank}
                     </span>
                 </div>
             </div>
         );
-    }
-}
-
-function getSuitStyle(suit: SuitEnum): typeof styles {
-    switch (suit) {
-        case SuitEnum.CLUBS:
-            return styles.clubs;
-        case SuitEnum.DIAMONDS:
-            return styles.diamonds;
-        case SuitEnum.HEARTS:
-            return styles.hearts;
-        case SuitEnum.SPADES:
-            return styles.spades;
-        default:
-            return undefined;
-    }
-}
-
-function getSuitCharacter(suit: SuitEnum): string {
-    switch (suit) {
-        case SuitEnum.CLUBS:
-            return "♣";
-        case SuitEnum.DIAMONDS:
-            return "♦";
-        case SuitEnum.HEARTS:
-            return "♥";
-        case SuitEnum.SPADES:
-            return "♠";
-        default:
-            return "";
     }
 }
 

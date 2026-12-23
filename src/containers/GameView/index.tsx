@@ -1,82 +1,118 @@
 import * as React from "react";
 import * as styles from "./style.css";
 import { observer } from "mobx-react";
-import { Container, Row, Col } from "react-bootstrap";
-import { PlayerPositionEnum, CARDS_PER_PLAYER } from "../../constants";
-import PlayerView from "../../containers/PlayerView";
+import PlayerView from "../PlayerView";
 import { AppContext } from "../../AppContext";
-import { PlayerModel, HandModel, DeckModel } from "../../models";
+import { Seat } from "../../engine/game";
+import { Card } from "../../components/Card";
+import { cardKey } from "../../engine/cards";
+
+const SEAT_NAMES: Record<Seat, string> = {
+    North: "North",
+    East: "East",
+    South: "You",
+    West: "West",
+};
 
 export const GameView = observer(() => {
     const { gameStore } = React.useContext(AppContext);
-    let _deck: DeckModel;
 
-    // create players
-    let north = new PlayerModel("Harry", PlayerPositionEnum.NORTH);
-    north.hand = new HandModel(north.id);
-    gameStore.addPlayer(north);
+    // Kick off the first deal once, on mount (not during render).
+    React.useEffect(() => {
+        gameStore.startGame();
+    }, [gameStore]);
 
-    let east = new PlayerModel("Jane", PlayerPositionEnum.EAST);
-    east.hand = new HandModel(east.id);
-    gameStore.addPlayer(east);
+    const {
+        phase,
+        hands,
+        displayTrick,
+        scores,
+        dealNumber,
+        trumpSuit,
+        trumpCard,
+        dealer,
+        leader,
+        turn,
+        winner,
+        humanLegalMoves,
+    } = gameStore;
 
-    let south = new PlayerModel("Chuck", PlayerPositionEnum.SOUTH);
-    south.hand = new HandModel(south.id);
-    gameStore.addPlayer(south);
+    const gameOver = phase === "gameOver";
 
-    let west = new PlayerModel("Phil", PlayerPositionEnum.WEST);
-    west.hand = new HandModel(west.id);
-    gameStore.addPlayer(west);
+    const renderSeat = (seat: Seat) => (
+        <PlayerView
+            seat={seat}
+            name={SEAT_NAMES[seat]}
+            cards={hands[seat]}
+            isDealer={dealer === seat}
+            isTurn={phase === "playing" && turn === seat}
+            faceDown={seat !== Seat.South}
+            legal={seat === Seat.South ? humanLegalMoves : undefined}
+            trumpCard={dealer === seat ? trumpCard : null}
+            onCardClick={
+                seat === Seat.South
+                    ? (card) => gameStore.playHuman(card)
+                    : undefined
+            }
+        />
+    );
 
-    // deal
-    _deck = new DeckModel();
-    _deck.shuffle();
-
-    for (let turn = 0; turn < CARDS_PER_PLAYER; turn++) {
-        for (let p in Object.values(PlayerPositionEnum)) {
-            gameStore.playerList[p]?.hand.cards.push(_deck.nextCard());
-        }
-    }
-
-    // render
     return (
-        <Container>
-            <Row className="justify-content-md-center">
-                <Col md="4">col. 1</Col>
-                <Col md="4">
-                    <PlayerView
-                        player={gameStore.playerList[PlayerPositionEnum.NORTH]}
-                        isDealer={gameStore.dealer === PlayerPositionEnum.NORTH}
-                        position={PlayerPositionEnum.NORTH}
-                    ></PlayerView>
-                </Col>
-                <Col md="4">col. 3</Col>
-            </Row>
-            <Row>
-                <Col className={styles.west}>
-                    <PlayerView
-                        player={gameStore.playerList[PlayerPositionEnum.WEST]}
-                        position={PlayerPositionEnum.WEST}
-                    ></PlayerView>
-                </Col>
-                <Col></Col>
-                <Col className={styles.east}>
-                    <PlayerView
-                        player={gameStore.playerList[PlayerPositionEnum.EAST]}
-                        position={PlayerPositionEnum.EAST}
-                    ></PlayerView>
-                </Col>
-            </Row>
-            <Row>
-                <Col></Col>
-                <Col className={styles.south}>
-                    <PlayerView
-                        player={gameStore.playerList[PlayerPositionEnum.SOUTH]}
-                        position={PlayerPositionEnum.SOUTH}
-                    ></PlayerView>
-                </Col>
-                <Col></Col>
-            </Row>
-        </Container>
+        <div className={styles.gameView}>
+            <header className={styles.header}>
+                <span className={styles.score}>
+                    North–South {scores.NS} — {scores.EW} East–West
+                </span>
+                <span className={styles.dealInfo}>
+                    Deal {dealNumber} · Trump:{" "}
+                    {trumpSuit !== null ? trumpSuit : "—"} · Leader:{" "}
+                    {SEAT_NAMES[leader]}
+                </span>
+            </header>
+
+            <div className={styles.table}>
+                <div className={styles.north}>{renderSeat(Seat.North)}</div>
+                <div className={styles.west}>{renderSeat(Seat.West)}</div>
+                <div className={styles.center}>
+                    <div className={styles.trickArea}>
+                        {displayTrick.map((play) => (
+                            <span key={cardKey(play.card)} className={styles.trickCard}>
+                                <Card card={play.card} />
+                                <span className={styles.trickSeat}>
+                                    {SEAT_NAMES[play.seat]}
+                                </span>
+                            </span>
+                        ))}
+                    </div>
+                </div>
+                <div className={styles.east}>{renderSeat(Seat.East)}</div>
+                <div className={styles.south}>{renderSeat(Seat.South)}</div>
+            </div>
+
+            {gameOver && (
+                <div className={styles.overlay}>
+                    <div className={styles.overlayBox}>
+                        <h2>
+                            {winner === "NS"
+                                ? "North–South wins!"
+                                : "East–West wins!"}
+                        </h2>
+                        <p>
+                            Final score: North–South {scores.NS} — {scores.EW}{" "}
+                            East–West
+                        </p>
+                        <button
+                            type="button"
+                            className={styles.playAgainButton}
+                            onClick={() => gameStore.playAgain()}
+                        >
+                            Play Again
+                        </button>
+                    </div>
+                </div>
+            )}
+        </div>
     );
 });
+
+export default GameView;
