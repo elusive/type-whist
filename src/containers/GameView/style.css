@@ -22,6 +22,17 @@
     font-weight: bold;
 }
 
+.scoreBlock {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.trickInfo {
+    font-size: 13px;
+    color: #ffd54a;
+}
+
 .dealInfo {
     font-size: 14px;
 }
@@ -81,6 +92,12 @@
     font-size: 11px;
     font-family: sans-serif;
     color: #ffd54a;
+}
+
+.trickCardWinner {
+    outline: 2px solid #ffd54a;
+    border-radius: 8px;
+    padding: 2px;
 }
 
 .overlay {

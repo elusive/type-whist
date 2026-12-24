@@ -1,6 +1,7 @@
 import * as React from "react";
 import * as styles from "./style.css";
 import { observer } from "mobx-react";
+import classNames from "classnames";
 import PlayerView from "../PlayerView";
 import { AppContext } from "../../AppContext";
 import { Seat } from "../../engine/game";
@@ -26,7 +27,10 @@ export const GameView = observer(() => {
         phase,
         hands,
         displayTrick,
+        displayTrickWinner,
         scores,
+        tricksWon,
+        lastTrickWinner,
         dealNumber,
         trumpSuit,
         trumpCard,
@@ -60,9 +64,18 @@ export const GameView = observer(() => {
     return (
         <div className={styles.gameView}>
             <header className={styles.header}>
-                <span className={styles.score}>
-                    North–South {scores.NS} — {scores.EW} East–West
-                </span>
+                <div className={styles.scoreBlock}>
+                    <span className={styles.score}>
+                        North–South {scores.NS} — {scores.EW} East–West
+                    </span>
+                    <span className={styles.trickInfo}>
+                        Tricks this deal: North–South {tricksWon.NS} —{" "}
+                        {tricksWon.EW} East–West
+                        {lastTrickWinner !== null
+                            ? ` · Last trick: ${SEAT_NAMES[lastTrickWinner]}`
+                            : ""}
+                    </span>
+                </div>
                 <span className={styles.dealInfo}>
                     Deal {dealNumber} · Trump:{" "}
                     {trumpSuit !== null ? trumpSuit : "—"} · Leader:{" "}
@@ -76,7 +89,14 @@ export const GameView = observer(() => {
                 <div className={styles.center}>
                     <div className={styles.trickArea}>
                         {displayTrick.map((play) => (
-                            <span key={cardKey(play.card)} className={styles.trickCard}>
+                            <span
+                                key={cardKey(play.card)}
+                                className={classNames(styles.trickCard, {
+                                    [styles.trickCardWinner]:
+                                        displayTrickWinner !== null &&
+                                        displayTrickWinner.seat === play.seat,
+                                })}
+                            >
                                 <Card card={play.card} />
                                 <span className={styles.trickSeat}>
                                     {SEAT_NAMES[play.seat]}

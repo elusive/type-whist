@@ -47,6 +47,25 @@ export interface TrickPlay {
     readonly card: Card;
 }
 
+// The play currently winning among `plays`, or null when there are none.
+// Pure so the UI can reuse it for the trick held on screen.
+export function winnerOfPlays(
+    plays: readonly TrickPlay[],
+    trumpSuit: Suit | null
+): TrickPlay | null {
+    if (plays.length === 0) {
+        return null;
+    }
+    const ledSuit = plays[0].card.suit;
+    let winning = plays[0];
+    for (const play of plays.slice(1)) {
+        if (beats(play.card, winning.card, ledSuit, trumpSuit)) {
+            winning = play;
+        }
+    }
+    return winning;
+}
+
 export const TARGET_SCORE = 7;
 const HAND_SIZE = 13;
 const TRICKS_PER_DEAL = 13;
@@ -77,6 +96,7 @@ export class ClassicWhistGame {
     public turn: Seat = Seat.North;
     public scores: Record<Team, number> = { NS: 0, EW: 0 };
     public tricksWon: Record<Team, number> = { NS: 0, EW: 0 };
+    public lastTrickWinner: Seat | null = null;
     public dealNumber = 0;
     public phase: Phase = "idle";
     public winner: Team | null = null;
@@ -138,6 +158,7 @@ export class ClassicWhistGame {
 
         this.trick = [];
         this.tricksWon = { NS: 0, EW: 0 };
+        this.lastTrickWinner = null;
         this.dealNumber += 1;
         this.leader = seatAfter(this.dealer);
         this.turn = this.leader;
@@ -189,27 +210,16 @@ export class ClassicWhistGame {
     // The card currently winning the trick, or null if no cards have been
     // played yet.
     public trickWinnerCard(): Card | null {
-        if (this.trick.length === 0) {
-            return null;
-        }
-        const ledSuit = this.trick[0].card.suit;
-        let winning = this.trick[0].card;
-        for (const play of this.trick.slice(1)) {
-            if (beats(play.card, winning, ledSuit, this.trumpSuit)) {
-                winning = play.card;
-            }
-        }
-        return winning;
+        const winning = winnerOfPlays(this.trick, this.trumpSuit);
+        return winning === null ? null : winning.card;
     }
 
     private resolveTrick(): void {
-        const ledSuit = this.trick[0].card.suit;
-        let winning = this.trick[0];
-        for (const play of this.trick.slice(1)) {
-            if (beats(play.card, winning.card, ledSuit, this.trumpSuit)) {
-                winning = play;
-            }
+        const winning = winnerOfPlays(this.trick, this.trumpSuit);
+        if (winning === null) {
+            return; // Unreachable: only called with a full trick.
         }
+        this.lastTrickWinner = winning.seat;
         this.tricksWon[teamOf(winning.seat)] += 1;
         this.leader = winning.seat;
         this.turn = winning.seat;

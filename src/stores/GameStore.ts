@@ -12,6 +12,7 @@ import {
     Seat,
     Team,
     TrickPlay,
+    winnerOfPlays,
 } from "../engine/game";
 import { Card, Suit } from "../engine/cards";
 import { chooseAiCard } from "../engine/ai";
@@ -122,6 +123,23 @@ export class GameStore {
     get winner(): Team | null {
         this.revision;
         return this.game.winner;
+    }
+
+    @computed
+    get lastTrickWinner(): Seat | null {
+        this.revision;
+        return this.game.lastTrickWinner;
+    }
+
+    // The winning play of the trick currently held on screen, once all four
+    // cards are down; used to highlight who took the trick.
+    @computed
+    get displayTrickWinner(): TrickPlay | null {
+        this.revision;
+        if (this.displayTrick.length !== 4) {
+            return null;
+        }
+        return winnerOfPlays(this.displayTrick, this.game.trumpSuit);
     }
 
     // ----- actions -----

@@ -232,6 +232,32 @@ describe("engine/game", () => {
             expect(game.tricksWon).to.deep.equal({ NS: 1, EW: 0 });
             expect(game.leader).to.equal(Seat.North);
         });
+
+        it("should record the last trick's winner and reset it on the next deal", () => {
+            const game = new ClassicWhistGame(mulberry32(9));
+            game.startGame();
+            game.hands = {
+                North: [card("Hearts", "A")],
+                East: [card("Hearts", "K")],
+                South: [card("Hearts", "Q")],
+                West: [card("Hearts", "J")],
+            };
+            game.trumpSuit = "Spades";
+            game.trick = [];
+            game.phase = "playing";
+            game.turn = Seat.North;
+            game.leader = Seat.North;
+
+            game.play(Seat.North, card("Hearts", "A"));
+            game.play(Seat.West, card("Hearts", "J"));
+            game.play(Seat.South, card("Hearts", "Q"));
+            game.play(Seat.East, card("Hearts", "K"));
+
+            expect(game.lastTrickWinner).to.equal(Seat.North);
+
+            game.nextDeal();
+            expect(game.lastTrickWinner).to.equal(null);
+        });
     });
 
     describe("full deal and game over", () => {
