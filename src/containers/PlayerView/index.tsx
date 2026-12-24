@@ -6,6 +6,13 @@ import { Card } from "../../components/Card";
 import { Seat } from "../../engine/game";
 import { Card as EngineCard } from "../../engine/cards";
 
+const SEAT_VARIANTS: Record<Seat, number> = {
+    North: 0,
+    West: 1,
+    South: 2,
+    East: 3,
+};
+
 export interface PlayerViewProps {
     seat: Seat;
     name: string;
@@ -39,7 +46,7 @@ export class PlayerView extends React.Component<PlayerViewProps, {}> {
                 id={`seat-${seat}`}
                 data-turn={isTurn ? "true" : "false"}
             >
-                <PlayerAvatar name={name} />
+                <PlayerAvatar name={name} variant={SEAT_VARIANTS[seat]} />
                 <div className={styles.seatInfo}>
                     {isDealer && <span className={styles.badge}>Dealer</span>}
                     {isTurn && <span className={styles.badge}>To play</span>}
