@@ -1,44 +1,65 @@
+/* enlarged face-up card (the dealer's trump); sized to fit beside the
+   seat badges without overlapping the hand */
 .card {
+    box-sizing: border-box;
     border: solid 1px #aaa;
     border-radius: 6px;
-    width: 95px;
-    height: 150px;
+    width: 76px;
+    height: 112px;
     float: left;
     background-color: white;
-    padding: 3px 3px 3px 3px;
+    padding: 3px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 10px;
+    line-height: 1.2;
+    text-align: center;
+    box-shadow: 0 3px 6px 0 rgba(0, 0, 0, 0.2),
+        0 3px 6px 0 rgba(0, 0, 0, 0.19);
 }
 
 .valueTop {
-    font-size: 15pt;
+    font-size: 12pt;
     font-family: sans-serif;
 }
 
+.card .valueBottom {
+    font-size: 12pt;
+    font-family: sans-serif;
+}
+
+/* suits sprite is 198x200: spades top-left, hearts top-right, diamonds
+   bottom-left, clubs bottom-right (99x100 cells). Scale to a 40x40 cell
+   and offset negatively to show one cell per suit. */
 .card .suit {
-    background-image: url(/src/assets/suits-sprite.png);
-    height: 100px;
-    width: 90px;
+    background-image: url(../../assets/images/suits-sprite.png);
+    background-repeat: no-repeat;
+    background-size: 80px 80px;
+    height: 40px;
+    width: 40px;
+    flex-shrink: 0;
 }
 
 .spades {
     color: black;
-    background-position-x: 0px;
-    background-position-y: 0px;
+    background-position: 0 0;
 }
 
 .clubs {
     color: black;
-    background-position-x: 90px;
-    background-position-y: 100px;
+    background-position: -40px -40px;
 }
 
 .hearts {
     color: red;
-    background-position-x: 90px;
+    background-position: -40px 0;
 }
 
 .diamonds {
     color: red;
-    background-position-y: 100px;
+    background-position: 0 -40px;
 }
 
 /* smaller cards display */
@@ -116,8 +137,8 @@
 }
 
 .cardBack.large {
-    width: 95px;
-    height: 150px;
+    width: 76px;
+    height: 112px;
 }
 
 /* illegal-to-play card in the human's hand */

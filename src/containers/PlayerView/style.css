@@ -12,7 +12,8 @@
 
 .seatInfo {
     min-height: 24px;
-    position: relative;
+    display: flex;
+    align-items: flex-start;
 }
 
 .badge {
@@ -26,8 +27,9 @@
     font-family: sans-serif;
 }
 
+/* the enlarged trump card sits in flow at the right of the seat badges,
+   so it can never overlap the hand */
 .trumpSlot {
-    position: absolute;
-    right: 0;
-    top: -60px;
+    margin-left: auto;
+    line-height: 0;
 }
