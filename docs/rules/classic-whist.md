@@ -29,6 +29,10 @@ The side that wins the majority scores **1 point for each trick over six**. For 
 A game is usually played to **5, 7 or 10 points**, so agree on the target before starting. The deal passes to the left after each hand.
 
 ## Optional: Honours
+
+> **Not implemented** in this app (see `docs/stories/classic-whist/PLAN.md`,
+> decision 2): scoring is trick points only. The section is kept for reference.
+
 In traditional British play, the **honours** are the A, K, Q and J of trumps.
 
 | Honours held by a partnership | Points |
@@ -42,4 +46,9 @@ In traditional British play, the **honours** are the A, K, Q and J of trumps.
 - Trick points are counted before honours, which matters when both sides are close to winning.
 
 ## Revoking
+
+> **Not implemented** in this app (see `docs/stories/classic-whist/PLAN.md`,
+> decision 3): illegal plays are prevented at the engine/UI level, so a revoke
+> cannot occur. The section is kept for reference.
+
 A **revoke** is failing to follow suit when you could have. It can be corrected before the trick is turned over and before you or your partner plays to the next one. After that, it stands and is penalised, traditionally by **3 tricks or 3 points**. House rules vary, and many groups use 2.

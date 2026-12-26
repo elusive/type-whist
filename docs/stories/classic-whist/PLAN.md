@@ -52,8 +52,10 @@ Source of truth: `CONTEXT.md` and `docs/rules/classic-whist.md`.
     - Strip bid-whist leftovers: `SuitEnum.SPECIAL`, `LITTLE_JOKER`/`BIG_JOKER`,
       `CardModel._score`, `CardModel._isLarge` (the `Card` UI uses its own `isLarge`
       prop, not the model's).
-    - Fix `DeckModel.build()` — proper 52-card deck (A–K, 4 suits; the current loop
-      generates A–Q and never a King); remove `console.log` spam.
+    - Tidy `DeckModel`: remove the `console.log` spam and the 1000-swap shuffle in
+      favor of a clean Fisher–Yates. (Note: `build()` was verified correct — the
+      `- 2` excludes the two jokers, so it generates A–K × 4 suits = 52 cards;
+      the earlier "no King" suspicion was wrong.)
     - Replace `HandModel`'s `uuid/v4` (undeclared dependency, misused as a type)
       with a simple incrementing id; no new dependency.
     - Make `HandSpread` render `hand.cards` reactively instead of a stale

@@ -1,41 +1,63 @@
 import * as React from "react";
 import * as styles from "./style.css";
-import { CardModel, HandModel } from "../../models";
-import { observer } from "mobx-react";
+import { Card as EngineCard, Suit, rankValue } from "../../engine/cards";
+import { cardKey } from "../../engine/cards";
 import { Card } from "../Card";
 
 export interface HandSpreadProps {
-    hand: HandModel;
+    cards: EngineCard[];
+    faceDown?: boolean;
+    // When provided, only these cards are playable; the rest are dimmed.
+    legal?: EngineCard[];
+    onCardClick?: (card: EngineCard) => void;
 }
 
-export interface HandSpreadState {
-    cards: CardModel[];
+const SUIT_ORDER: Record<Suit, number> = {
+    Clubs: 0,
+    Diamonds: 1,
+    Hearts: 2,
+    Spades: 3,
+};
+
+// Display order: by suit, then highest rank first. Pure presentation concern,
+// so sorting happens here rather than in the engine.
+export function sortForDisplay(cards: EngineCard[]): EngineCard[] {
+    return cards.slice().sort((a, b) => {
+        if (a.suit !== b.suit) {
+            return SUIT_ORDER[a.suit] - SUIT_ORDER[b.suit];
+        }
+        return rankValue(b.rank) - rankValue(a.rank);
+    });
 }
 
-@observer
-export class HandSpread extends React.Component<
-    HandSpreadProps,
-    HandSpreadState
-> {
-    constructor(props: HandSpreadProps) {
-        super(props);
-    }
+export class HandSpread extends React.Component<HandSpreadProps, {}> {
+    public render() {
+        const { cards, faceDown, legal, onCardClick } = this.props;
+        const legalKeys =
+            legal !== undefined
+                ? new Set(legal.map((c) => cardKey(c)))
+                : null;
 
-    componentDidMount() {
-        this.setState({
-            cards: this.props.hand.cards,
-        });
-    }
-
-    render() {
-        return this.state && this.state.cards ? (
+        return (
             <div className={styles.spread}>
-                {this.state.cards.map((card) => (
-                    <Card model={card} isLarge={false} />
-                ))}
+                {sortForDisplay(cards).map((card) => {
+                    const playable =
+                        legalKeys === null || legalKeys.has(cardKey(card));
+                    return (
+                        <Card
+                            key={cardKey(card)}
+                            card={card}
+                            faceDown={faceDown}
+                            dimmed={!playable && !faceDown}
+                            onClick={
+                                playable && onCardClick !== undefined
+                                    ? () => onCardClick(card)
+                                    : undefined
+                            }
+                        />
+                    );
+                })}
             </div>
-        ) : (
-            <div className={styles.spread}>none</div>
         );
     }
 }
