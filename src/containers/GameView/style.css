@@ -1,23 +1,67 @@
 .gameView {
-    width: 1200px;
-    height: 800px;
-    border: 2px solid yellowgreen;
+    max-width: 1100px;
+    margin: 0 auto;
     color: whitesmoke;
-    margin: 8px;
     padding: 8px;
+    position: relative;
 }
 
-.container {
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: sans-serif;
+    padding: 4px 8px;
+    margin-bottom: 8px;
+    background-color: rgba(0, 0, 0, 0.35);
+    border-radius: 6px;
+}
+
+.score {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.scoreBlock {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.trickInfo {
+    font-size: 13px;
+    color: #ffd54a;
+}
+
+.dealInfo {
+    font-size: 14px;
+}
+
+.table {
     display: grid;
-    grid-template-columns: 33% 34% 33%;
-    grid-template-rows: 33% 34% 33%;
+    grid-template-columns: 25% 50% 25%;
+    grid-template-rows: auto auto auto;
+    align-items: center;
+    justify-items: center;
 }
 
 .north {
-    min-width: 300px;
-    max-width: 300px;
     grid-column: 2;
     grid-row: 1;
+}
+
+.west {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.center {
+    grid-column: 2;
+    grid-row: 2;
+    min-height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .east {
@@ -30,7 +74,65 @@
     grid-row: 3;
 }
 
-.west {
-    grid-column: 1;
-    grid-row: 2;
+.trickArea {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    min-height: 120px;
+}
+
+.trickCard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.trickSeat {
+    font-size: 11px;
+    font-family: sans-serif;
+    color: #ffd54a;
+}
+
+.trickCardWinner {
+    outline: 2px solid #ffd54a;
+    border-radius: 8px;
+    padding: 2px;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.overlayBox {
+    background-color: #1b5e20;
+    border: 2px solid #ffd54a;
+    border-radius: 10px;
+    padding: 24px 40px;
+    text-align: center;
+    font-family: sans-serif;
+    color: white;
+}
+
+.playAgainButton {
+    background-color: #2e7d32;
+    color: white;
+    border: 1px solid #ffd54a;
+    border-radius: 6px;
+    padding: 8px 24px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.playAgainButton:hover {
+    background-color: #388e3c;
 }

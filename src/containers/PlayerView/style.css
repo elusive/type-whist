@@ -1,3 +1,35 @@
 .player {
     margin: 8px;
+    padding: 4px;
+    border-radius: 8px;
+    border: 2px solid transparent;
+}
+
+.player[data-turn="true"] {
+    border-color: #ffd54a;
+    box-shadow: 0 0 8px rgba(255, 213, 74, 0.6);
+}
+
+.seatInfo {
+    min-height: 24px;
+    display: flex;
+    align-items: flex-start;
+}
+
+.badge {
+    display: inline-block;
+    background-color: #2e7d32;
+    color: white;
+    border-radius: 4px;
+    font-size: 11px;
+    padding: 2px 6px;
+    margin-right: 4px;
+    font-family: sans-serif;
+}
+
+/* the enlarged trump card sits in flow at the right of the seat badges,
+   so it can never overlap the hand */
+.trumpSlot {
+    margin-left: auto;
+    line-height: 0;
 }

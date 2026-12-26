@@ -1,7 +1,7 @@
 {
     "name": "type-whist",
     "version": "1.0.1",
-    "description": "Bid Whist card game written in React using typescript.",
+    "description": "Classic Whist card game written in React using TypeScript.",
     "main": "index.js",
     "repository": "https://github.com/elusive/type-whist.git",
     "author": "John Gilliland <john.gilliland@rndgroup.com>",
