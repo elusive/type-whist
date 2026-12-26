@@ -1,5 +1,8 @@
+/* fills the space to the right of the avatar and wraps to extra rows
+   only when the hand is too wide for the available column */
 .spread {
-    margin: 4;
-    width: 300px;
+    margin: 4px;
+    flex: 1;
+    min-width: 0;
     font-family: hack, sans-serif;
 }

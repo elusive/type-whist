@@ -47,21 +47,27 @@ export class PlayerView extends React.Component<PlayerViewProps, {}> {
                 data-turn={isTurn ? "true" : "false"}
             >
                 <PlayerAvatar name={name} variant={SEAT_VARIANTS[seat]} />
-                <div className={styles.seatInfo}>
-                    {isDealer && <span className={styles.badge}>Dealer</span>}
-                    {isTurn && <span className={styles.badge}>To play</span>}
-                    {isDealer && trumpCard !== undefined && trumpCard !== null && (
-                        <span className={styles.trumpSlot}>
-                            <Card card={trumpCard} isLarge={true} />
-                        </span>
-                    )}
+                <div className={styles.seatBody}>
+                    <div className={styles.seatInfo}>
+                        {isDealer && <span className={styles.badge}>Dealer</span>}
+                        {isTurn && (
+                            <span className={styles.badge}>To play</span>
+                        )}
+                        {isDealer &&
+                            trumpCard !== undefined &&
+                            trumpCard !== null && (
+                                <span className={styles.trumpSlot}>
+                                    <Card card={trumpCard} isLarge={true} />
+                                </span>
+                            )}
+                    </div>
+                    <HandSpread
+                        cards={cards}
+                        faceDown={faceDown}
+                        legal={legal}
+                        onCardClick={onCardClick}
+                    />
                 </div>
-                <HandSpread
-                    cards={cards}
-                    faceDown={faceDown}
-                    legal={legal}
-                    onCardClick={onCardClick}
-                />
             </div>
         );
     }

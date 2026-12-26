@@ -1,8 +1,20 @@
+/* avatar on the left, badges and hand laid out horizontally to its right,
+   so each seat stays short enough to fit a vertical viewport */
 .player {
     margin: 8px;
     padding: 4px;
     border-radius: 8px;
     border: 2px solid transparent;
+    display: flex;
+    align-items: center;
+}
+
+.seatBody {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+    min-width: 0;
 }
 
 .player[data-turn="true"] {
@@ -14,6 +26,7 @@
     min-height: 24px;
     display: flex;
     align-items: flex-start;
+    flex-wrap: wrap;
 }
 
 .badge {
