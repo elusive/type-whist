@@ -1,11 +1,12 @@
+/* sized 20% smaller than the original 170x230 frame */
 .avatar {
     position: relative;
     color: blue;
     background-color: lightgray;
     border: 1px solid black;
-    width: 170px;
-    max-width: 170px;
-    height: 230px;
+    width: 136px;
+    max-width: 136px;
+    height: 184px;
     margin: 4px;
     padding: 4px;
 }
@@ -15,7 +16,7 @@
 }
 
 .avatar figure img {
-    height: 188px;
-    width: 150px;
+    height: 150px;
+    width: 120px;
     margin: 0;
 }

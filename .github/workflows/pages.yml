@@ -20,13 +20,13 @@ jobs:
           node-version: 18
 
       - name: Install dependencies
-        run: yarn install --frozen-lockfile
+        run: npm ci
 
       - name: Test
-        run: yarn test
+        run: npm test
 
       - name: Build
-        run: yarn build
+        run: npm run build
         env:
           # webpack 4's md4 hashing is unavailable on Node 17+ (OpenSSL 3)
           NODE_OPTIONS: --openssl-legacy-provider
