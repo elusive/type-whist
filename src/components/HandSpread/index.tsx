@@ -1,5 +1,6 @@
 import * as React from "react";
 import * as styles from "./style.css";
+import classNames from "classnames";
 import { Card as EngineCard, Suit, rankValue } from "../../engine/cards";
 import { cardKey } from "../../engine/cards";
 import { Card } from "../Card";
@@ -10,6 +11,9 @@ export interface HandSpreadProps {
     // When provided, only these cards are playable; the rest are dimmed.
     legal?: EngineCard[];
     onCardClick?: (card: EngineCard) => void;
+    // Side seats (East/West): lay the hand out as two horizontal rows under
+    // the avatar instead of a wrapped column beside it.
+    stacked?: boolean;
 }
 
 const SUIT_ORDER: Record<Suit, number> = {
@@ -32,14 +36,18 @@ export function sortForDisplay(cards: EngineCard[]): EngineCard[] {
 
 export class HandSpread extends React.Component<HandSpreadProps, {}> {
     public render() {
-        const { cards, faceDown, legal, onCardClick } = this.props;
+        const { cards, faceDown, legal, onCardClick, stacked } = this.props;
         const legalKeys =
             legal !== undefined
                 ? new Set(legal.map((c) => cardKey(c)))
                 : null;
 
         return (
-            <div className={styles.spread}>
+            <div
+                className={classNames(styles.spread, {
+                    [styles.spreadStacked]: stacked,
+                })}
+            >
                 {sortForDisplay(cards).map((card) => {
                     const playable =
                         legalKeys === null || legalKeys.has(cardKey(card));

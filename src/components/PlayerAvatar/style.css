@@ -1,12 +1,13 @@
-/* sized 20% smaller than the original 170x230 frame */
+/* shrunk ~25% from the original 170x230 frame so the whole table layout
+   fits into the viewport */
 .avatar {
     position: relative;
     color: blue;
     background-color: lightgray;
     border: 1px solid black;
-    width: 136px;
-    max-width: 136px;
-    height: 184px;
+    width: 88px;
+    max-width: 88px;
+    height: 120px;
     margin: 4px;
     padding: 4px;
 }
@@ -16,7 +17,7 @@
 }
 
 .avatar figure img {
-    height: 150px;
-    width: 120px;
+    height: 95px;
+    width: 76px;
     margin: 0;
 }
