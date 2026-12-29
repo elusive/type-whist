@@ -6,3 +6,14 @@
     min-width: 0;
     font-family: hack, sans-serif;
 }
+
+/* Stacked seats (East/West): a fixed width that fits exactly seven 44px
+   cards (43px each with the -1px overlap margin), so a 13-card hand wraps
+   into two horizontal rows (7 + 6) under the avatar. */
+.spreadStacked {
+    display: flex;
+    flex-wrap: wrap;
+    flex: 0 0 auto;
+    width: 303px;
+    margin: 2px;
+}
