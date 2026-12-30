@@ -88,20 +88,23 @@ export const GameView = observer(() => {
                 <div className={styles.west}>{renderSeat(Seat.West)}</div>
                 <div className={styles.center}>
                     <div className={styles.trickArea}>
+                        {displayTrick.length === 0 && (
+                            <span className={styles.trickEmpty}>
+                                Play the first card to start the trick
+                            </span>
+                        )}
                         {displayTrick.map((play) => (
-                            <span
+                            <div
                                 key={cardKey(play.card)}
-                                className={classNames(styles.trickCard, {
+                                data-seat={play.seat}
+                                className={classNames(styles.trickPlay, {
                                     [styles.trickCardWinner]:
                                         displayTrickWinner !== null &&
                                         displayTrickWinner.seat === play.seat,
                                 })}
                             >
                                 <Card card={play.card} />
-                                <span className={styles.trickSeat}>
-                                    {SEAT_NAMES[play.seat]}
-                                </span>
-                            </span>
+                            </div>
                         ))}
                     </div>
                 </div>

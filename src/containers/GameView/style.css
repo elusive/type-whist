@@ -78,7 +78,10 @@
 .center {
     grid-column: 2;
     grid-row: 2;
-    min-height: 170px;
+    /* Must exceed the ~320px East/West stacked seats to actually grow
+       the middle row: this makes the table ~50px taller and keeps its
+       height constant as hands empty. */
+    min-height: 370px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -95,23 +98,50 @@
 }
 
 .trickArea {
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-    min-height: 100px;
+    position: relative;
+    width: 100%;
+    max-width: 300px;
+    min-height: 180px;
 }
 
-.trickCard {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
+.trickPlay {
+    position: absolute;
 }
 
-.trickSeat {
-    font-size: 11px;
+.trickPlay[data-seat="North"] {
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.trickPlay[data-seat="East"] {
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.trickPlay[data-seat="South"] {
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.trickPlay[data-seat="West"] {
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.trickEmpty {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: 200px;
+    font-size: 12px;
     font-family: sans-serif;
-    color: #ffd54a;
+    color: rgba(255, 255, 255, 0.75);
+    text-align: center;
 }
 
 .trickCardWinner {
