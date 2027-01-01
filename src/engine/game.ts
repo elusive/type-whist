@@ -13,6 +13,9 @@ import {
     beats,
 } from "./cards";
 
+/* String values are serialized into data-seat attributes in GameView and
+   matched by CSS attribute selectors in src/containers/GameView/style.css;
+   test/ui/trickSeatSelectors.test.ts guards that contract. */
 export enum Seat {
     North = "North",
     East = "East",
